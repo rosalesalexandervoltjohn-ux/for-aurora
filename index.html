@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aurora</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Dancing+Script:wght@600&display=swap');
+
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at center, #9932cc 0%, #1a0526 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            color: white;
+        }
+
+        /* Starry Background */
+        .stars-container {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Floating Card */
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(153, 50, 204, 0.4);
+            width: 380px;
+            max-height: 85vh;
+            z-index: 10;
+            animation: floatCard 5s ease-in-out infinite;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 { color: #f3e5f5; text-shadow: 0 0 10px rgba(153, 50, 204, 0.8); margin-top: 0; }
+        
+        /* Buttons */
+        .btn-group {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #yesBtn, .next-btn { background: #f3e5f5; color: #9932cc; }
+        #noBtn { background: transparent; color: white; border: 1px solid white; }
+
+        #error-msg {
+            color: #ff4d4d;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 20px;
+            display: none;
+        }
+
+        /* Page Transitions */
+        #page-two, #page-three { display: none; text-align: left; }
+
+        /* Letter Text Styling */
+        .letter-content {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #f3e5f5;
+            white-space: pre-line;
+        }
+
+        .letter-content::-webkit-scrollbar { width: 4px; }
+        .letter-content::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            margin-top: 15px;
+            color: #d1b3ff;
+            text-align: right;
+        }
+
+        /* Final Page Styling */
+        #page-three { text-align: center; }
+        
+        .final-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #f3e5f5;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+            margin: 40px 0;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-container" id="starField"></div>
+
+    <div class="card" id="mainCard">
+        
+        <div id="page-one">
+            <h1>Hello Babyy,</h1>
+            <p style="color: #e1bee7;">Will you be my Valentine?</p>
+            <div class="btn-group">
+                <button class="btn" id="yesBtn" onclick="showPageTwo()">Yes</button>
+                <button class="btn" id="noBtn" onclick="showError()">No</button>
+            </div>
+            <div id="error-msg">⚠️ System Error: Invalid choice. Try "Yes".</div>
+        </div>
+
+        <div id="page-two">
+            <div class="letter-content">
+Dear Aureng Ganda,
+
+We’ve been through a lot together, and none of it was easy. There were moments when we struggled and times when we both felt tired. We faced problems that tested our patience and understanding. Even during those moments, we chose to stay and work things out. There were misunderstandings, but we learned how to talk and listen to each other. We didn’t always get things right, but we kept trying.
+
+What matters most to me is that we never gave up on each other. We chose effort instead of walking away. We chose growth instead of blame. I’m proud of how far we’ve come together.
+
+Being with you taught me how to be patient and understanding in ways I wasn’t before. You showed me the importance of forgiving and learning from our mistakes instead of holding onto them. I appreciate how you support me, even when I’m not at my best. You always try to understand me, and that means more to me than you know. Because of you, I’ve grown not just as a partner, but as a person.
+
+Thank you for staying with me and for believing in us. I’m grateful to have you as my partner and my best friend. I value the trust we share and the effort we both put into our relationship. I’m happy knowing that we continue to choose each other every day. I promise to keep loving you, respecting you, and doing my best for us.
+            </div>
+            <div class="signature">Love, Greyson</div>
+            <div style="text-align: center; margin-top: 20px;">
+                <button class="btn next-btn" onclick="showPageThree()">Check your message</button>
+            </div>
+        </div>
+
+        <div id="page-three">
+            <h1 style="font-size: 24px;"></h1>
+            <div class="final-message">
+                I love you so much, Aurora
+            </div>
+            <p style="font-size: 0.9rem; font-style: italic; color: #d1b3ff; margin-top: 20px;">✨ Always & Forever ✨</p>
+        </div>
+
+    </div>
+
+    <script>
+        const starField = document.getElementById('starField');
+        for (let i = 0; i < 100; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = star.style.height = (Math.random() * 2 + 1) + 'px';
+            star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+            starField.appendChild(star);
+        }
+
+        function showError() {
+            document.getElementById('error-msg').style.display = 'block';
+        }
+
+        function showPageTwo() {
+            document.getElementById('page-one').style.display = 'none';
+            document.getElementById('page-two').style.display = 'block';
+            document.getElementById('mainCard').style.width = '420px';
+        }
+
+        function showPageThree() {
+            document.getElementById('page-two').style.display = 'none';
+            document.getElementById('page-three').style.display = 'block';
+            document.getElementById('mainCard').style.width = '350px';
+        }
+    </script>
+</body>
+</html>
